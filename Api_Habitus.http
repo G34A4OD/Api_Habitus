@@ -1,0 +1,73 @@
+### Variables
+@baseUrl = https://localhost:7000
+@apiVersion = v1
+
+### Obtener todos los hábitos
+GET {{baseUrl}}/api/{{apiVersion}}/habits
+Content-Type: application/json
+
+### Obtener un hábito por ID
+GET {{baseUrl}}/api/{{apiVersion}}/habits/1
+Content-Type: application/json
+
+### Crear un nuevo hábito
+POST {{baseUrl}}/api/{{apiVersion}}/habits
+Content-Type: application/json
+
+{
+  "title": "Leer 30 minutos",
+  "goal": "Leer al menos 30 minutos al día",
+  "category": "educación",
+  "type": "READ_BOOK",
+  "completed": false,
+  "points": 10,
+  "targetValue": 30.0,
+  "targetUnit": "minutos",
+  "pagesPerDay": 10
+}
+
+### Actualizar un hábito
+PUT {{baseUrl}}/api/{{apiVersion}}/habits/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "title": "Leer 45 minutos",
+  "goal": "Leer al menos 45 minutos al día",
+  "category": "educación",
+  "type": "READ_BOOK",
+  "completed": false,
+  "points": 15,
+  "targetValue": 45.0,
+  "targetUnit": "minutos",
+  "pagesPerDay": 15
+}
+
+### Eliminar un hábito
+DELETE {{baseUrl}}/api/{{apiVersion}}/habits/1
+Content-Type: application/json
+
+### Sincronizar múltiples hábitos
+POST {{baseUrl}}/api/{{apiVersion}}/habits/sync
+Content-Type: application/json
+
+[
+  {
+    "id": 0,
+    "title": "Ejercicio",
+    "goal": "Goal: movimiento detectado",
+    "category": "salud",
+    "type": "EXERCISE",
+    "completed": false,
+    "points": 10
+  },
+  {
+    "id": 0,
+    "title": "Caminar",
+    "goal": "Goal: 150 metros",
+    "category": "salud",
+    "type": "WALK",
+    "completed": false,
+    "points": 10
+  }
+]

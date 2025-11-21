@@ -1,0 +1,121 @@
+{
+  "info": {
+    "name": "API Habitus+ - Somee",
+    "description": "Colección de endpoints para probar la API Habitus+ desplegada en Somee",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://[TU-PROYECTO].somee.com/api/v1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Habits",
+      "item": [
+        {
+          "name": "Obtener todos los hábitos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/habits",
+              "host": ["{{baseUrl}}"],
+              "path": ["habits"]
+            }
+          }
+        },
+        {
+          "name": "Obtener hábito por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/habits/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["habits", "1"]
+            }
+          }
+        },
+        {
+          "name": "Crear nuevo hábito",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Leer 30 minutos\",\n  \"goal\": \"Leer al menos 30 minutos al día\",\n  \"category\": \"educación\",\n  \"type\": \"READ_BOOK\",\n  \"completed\": false,\n  \"points\": 10,\n  \"targetValue\": 30.0,\n  \"targetUnit\": \"minutos\",\n  \"pagesPerDay\": 10\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/habits",
+              "host": ["{{baseUrl}}"],
+              "path": ["habits"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar hábito",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"title\": \"Leer 45 minutos\",\n  \"goal\": \"Leer al menos 45 minutos al día\",\n  \"category\": \"educación\",\n  \"type\": \"READ_BOOK\",\n  \"completed\": false,\n  \"points\": 15,\n  \"targetValue\": 45.0,\n  \"targetUnit\": \"minutos\",\n  \"pagesPerDay\": 15\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/habits/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["habits", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar hábito",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/habits/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["habits", "1"]
+            }
+          }
+        },
+        {
+          "name": "Sincronizar hábitos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"id\": 0,\n    \"title\": \"Ejercicio\",\n    \"goal\": \"Goal: movimiento detectado\",\n    \"category\": \"salud\",\n    \"type\": \"EXERCISE\",\n    \"completed\": false,\n    \"points\": 10\n  },\n  {\n    \"id\": 0,\n    \"title\": \"Caminar\",\n    \"goal\": \"Goal: 150 metros\",\n    \"category\": \"salud\",\n    \"type\": \"WALK\",\n    \"completed\": false,\n    \"points\": 10\n  }\n]"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/habits/sync",
+              "host": ["{{baseUrl}}"],
+              "path": ["habits", "sync"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+
